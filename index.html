@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Auth • Neon Pulse</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- LOGIN FORM -->
+  <div class="form-wrapper active" id="login-form">
+    <div class="form-box">
+      <h1>Welcome back</h1>
+      <p class="subtitle">Glad to see you again!</p>
+
+      <form>
+        <div class="input-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="hello@example.com" required autocomplete="email"/>
+        </div>
+
+        <div class="input-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password"/>
+        </div>
+
+        <div class="options-row">
+          <label class="remember">
+            <input type="checkbox" checked/>
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn primary">Sign In</button>
+
+        <div class="divider">
+          <span>or continue with</span>
+        </div>
+
+        <div class="social-buttons">
+          <button type="button" class="btn social google">Google</button>
+          <button type="button" class="btn social github">GitHub</button>
+        </div>
+
+        <p class="switch-text">
+          Don't have an account? 
+          <a href="#" class="switch-link" data-target="signup">Sign up</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- SIGNUP FORM -->
+  <div class="form-wrapper" id="signup-form">
+    <div class="form-box">
+      <h1>Create account</h1>
+      <p class="subtitle">Join our growing community</p>
+
+      <form>
+        <div class="input-group">
+          <label for="signup-name">Full name</label>
+          <input type="text" id="signup-name" placeholder="John Doe" required autocomplete="name"/>
+        </div>
+
+        <div class="input-group">
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" placeholder="hello@example.com" required autocomplete="email"/>
+        </div>
+
+        <div class="input-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" placeholder="At least 8 characters" required autocomplete="new-password"/>
+        </div>
+
+        <div class="input-group">
+          <label for="signup-confirm">Confirm password</label>
+          <input type="password" id="signup-confirm" placeholder="••••••••" required/>
+        </div>
+
+        <div class="terms">
+          <label>
+            <input type="checkbox" required/>
+            <span>I agree to the <a href="#">Terms</a> & <a href="#">Privacy Policy</a></span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn primary">Create Account</button>
+
+        <div class="divider">
+          <span>or sign up with</span>
+        </div>
+
+        <div class="social-buttons">
+          <button type="button" class="btn social google">Google</button>
+          <button type="button" class="btn social github">GitHub</button>
+        </div>
+
+        <p class="switch-text">
+          Already have an account? 
+          <a href="#" class="switch-link" data-target="login">Sign in</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Simple tab switch (no page reload)
+document.querySelectorAll('.switch-link').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = link.getAttribute('data-target');
+    
+    document.querySelectorAll('.form-wrapper').forEach(form => {
+      form.classList.remove('active');
+    });
+    
+    document.getElementById(target + '-form').classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
